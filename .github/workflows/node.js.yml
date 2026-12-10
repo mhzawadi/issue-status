@@ -9,6 +9,7 @@ on:
     paths:
       - issue-status.config.ts
       - horwood.css
+      - cursors/**
       - index.html
       - package.json
       - .github/workflows/node.js.yml

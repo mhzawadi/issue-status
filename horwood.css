@@ -160,3 +160,18 @@ a {
 a:hover {
   border-bottom-color: var(--horwood-yellow);
 }
+
+/* horwood.biz's cursors */
+body {
+  cursor:
+    url("./cursors/arrow.svg") 4 4,
+    default;
+}
+
+a,
+button,
+.cursor-pointer {
+  cursor:
+    url("./cursors/hand.svg") 4 4,
+    pointer;
+}
