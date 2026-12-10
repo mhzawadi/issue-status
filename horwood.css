@@ -75,16 +75,36 @@ h1 {
   margin-top: 12px;
   border-radius: 0;
   border-style: solid;
-  border-color: #000;
+  border-top-color: #000;
+  border-right-color: #000;
+  border-bottom-color: #000;
   border-top-width: 3px;
   border-right-width: 3px;
   border-bottom-width: 3px;
   box-shadow: var(--brick-shadow);
 }
 
-.bg-card:not(.border-l-8) {
-  border-left-width: 3px;
-  border-left-color: #000;
+.bg-card {
+  border-left: 3px solid #000;
+}
+
+/* Active incidents get a solid strip in their colour along the left */
+.bg-card:has(> div > .text-major-outage) {
+  background-image: linear-gradient(
+    to right,
+    var(--major-outage) 6px,
+    transparent 6px
+  );
+  padding-left: calc(1rem + 6px);
+}
+
+.bg-card:has(> div > .text-maintenance) {
+  background-image: linear-gradient(
+    to right,
+    var(--maintenance) 6px,
+    transparent 6px
+  );
+  padding-left: calc(1rem + 6px);
 }
 
 /* The overall status banner */
@@ -128,6 +148,7 @@ h2 {
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .rounded-full.text-operational {
