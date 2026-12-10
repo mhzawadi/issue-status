@@ -3,8 +3,10 @@
 :root {
   --horwood-green: #73bc45;
   --horwood-yellow: #f8e146;
+  --lego-blue: #0055bf;
   --header-start: #73bc45;
   --header-end: #367627;
+  --brick-shadow: 5px 5px 0 #000;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,37 +21,9 @@ body {
   overflow-x: hidden;
 }
 
-/* Full-width header bar with the yellow line underneath */
-div:has(> h1) {
-  margin: -2rem calc(50% - 50vw) 0;
-  padding: 1.25rem 1rem;
-  background: linear-gradient(var(--header-start), var(--header-end));
-  border-bottom: 3px solid var(--horwood-yellow);
-}
-
-h1 {
-  color: #f0f0f0;
-  font-weight: 400;
-}
-
-/* Brick-style cards: black outline, hard shadow and studs on top */
-.bg-card {
-  position: relative;
-  margin-top: 12px;
-  border-radius: 0;
-  border-style: solid;
-  border-color: #000;
-  border-top-width: 3px;
-  border-right-width: 3px;
-  border-bottom-width: 3px;
-  box-shadow: 5px 5px 0 #000;
-}
-
-.bg-card:not(.border-l-8) {
-  border-left-width: 3px;
-  border-left-color: #000;
-}
-
+/* Studs along the top of a brick */
+.brick-studs,
+h1::before,
 .bg-card::before {
   content: "";
   position: absolute;
@@ -59,23 +33,121 @@ h1 {
   height: 8px;
   background-image: radial-gradient(
     circle,
-    var(--foreground) 40%,
+    var(--stud-colour, var(--foreground)) 40%,
     transparent 50%
   );
   background-size: 16px 16px;
+  background-repeat: space no-repeat;
+}
+
+/* Full-width header bar with the yellow line underneath */
+div:has(> h1) {
+  margin: -2rem calc(50% - 50vw) -1rem;
+  padding: 1.75rem 1rem 1.25rem;
+  background: linear-gradient(var(--header-start), var(--header-end));
+  border-bottom: 3px solid var(--horwood-yellow);
+}
+
+/* The page title is a blue brick, like the menu on horwood.biz */
+h1 {
+  --stud-colour: #f0f0f0;
+  position: relative;
+  padding: 0.35em 0.9em;
+  background: var(--lego-blue);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 3px solid #000;
+  box-shadow: var(--brick-shadow);
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.1rem;
+  }
+}
+
+/* Bricks: black outline, hard shadow and studs on top */
+.bg-card {
+  position: relative;
+  margin-top: 12px;
+  border-radius: 0;
+  border-style: solid;
+  border-color: #000;
+  border-top-width: 3px;
+  border-right-width: 3px;
+  border-bottom-width: 3px;
+  box-shadow: var(--brick-shadow);
+}
+
+.bg-card:not(.border-l-8) {
+  border-left-width: 3px;
+  border-left-color: #000;
 }
 
 /* The overall status banner */
 div:has(> h2) {
   border: 3px solid #000;
   border-radius: 0;
+  box-shadow: 3px 3px 0 #000;
+}
+
+h2 {
+  font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Component rows: square, with a strip in the status colour */
+.bg-background.rounded-xs {
+  border-radius: 0;
+  border-left: 4px solid var(--unknown);
+}
+
+.bg-background:has(.text-operational) {
+  border-left-color: var(--operational);
+}
+.bg-background:has(.text-degraded) {
+  border-left-color: var(--degraded);
+}
+.bg-background:has(.text-partial-outage) {
+  border-left-color: var(--partial-outage);
+}
+.bg-background:has(.text-major-outage) {
+  border-left-color: var(--major-outage);
 }
 
 /* Status pills */
 .rounded-full {
   border-radius: 0;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+/* "Past Incidents", underlined like the links */
+.text-xl:not(h2) {
+  width: fit-content;
+  padding: 0;
+  font-size: 1.6rem;
+  border-bottom: 3px solid var(--horwood-green);
+}
+
+/* Incidents */
+.bg-card .font-bold.mr-4 {
+  font-size: 1.15rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.prose :where(p, ul, ol) {
+  margin-top: 0.4em;
+  margin-bottom: 0.4em;
+}
+
+.prose :where(li) {
+  margin-top: 0.1em;
+  margin-bottom: 0.1em;
 }
 
 /* Green underlined links that turn yellow on hover */
