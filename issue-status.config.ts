@@ -4,6 +4,7 @@ import { github } from "issue-status/providers";
 export default defineConfig({
   name: "Horwood System Status",
   description: "Status page for my services",
+  favicon: "./assets/favicon.png",
   provider: github({
     owner: "mhzawadi",
     repo: "issue-status",

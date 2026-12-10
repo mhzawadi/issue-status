@@ -10,6 +10,7 @@ on:
       - issue-status.config.ts
       - horwood.css
       - cursors/**
+      - assets/**
       - index.html
       - package.json
       - .github/workflows/node.js.yml
