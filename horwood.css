@@ -1,0 +1,90 @@
+/* Styles to match horwood.biz. Colours are set by `theme` in issue-status.config.ts. */
+
+:root {
+  --horwood-green: #73bc45;
+  --horwood-yellow: #f8e146;
+  --header-start: #73bc45;
+  --header-end: #367627;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --header-start: #1a2228;
+    --header-end: #2c3e50;
+  }
+}
+
+body {
+  font-family: Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Full-width header bar with the yellow line underneath */
+div:has(> h1) {
+  margin: -2rem calc(50% - 50vw) 0;
+  padding: 1.25rem 1rem;
+  background: linear-gradient(var(--header-start), var(--header-end));
+  border-bottom: 3px solid var(--horwood-yellow);
+}
+
+h1 {
+  color: #f0f0f0;
+  font-weight: 400;
+}
+
+/* Brick-style cards: black outline, hard shadow and studs on top */
+.bg-card {
+  position: relative;
+  margin-top: 12px;
+  border-radius: 0;
+  border-style: solid;
+  border-color: #000;
+  border-top-width: 3px;
+  border-right-width: 3px;
+  border-bottom-width: 3px;
+  box-shadow: 5px 5px 0 #000;
+}
+
+.bg-card:not(.border-l-8) {
+  border-left-width: 3px;
+  border-left-color: #000;
+}
+
+.bg-card::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 8px;
+  right: 8px;
+  height: 8px;
+  background-image: radial-gradient(
+    circle,
+    var(--foreground) 40%,
+    transparent 50%
+  );
+  background-size: 16px 16px;
+}
+
+/* The overall status banner */
+div:has(> h2) {
+  border: 3px solid #000;
+  border-radius: 0;
+  text-transform: uppercase;
+}
+
+/* Status pills */
+.rounded-full {
+  border-radius: 0;
+  text-transform: uppercase;
+}
+
+/* Green underlined links that turn yellow on hover */
+a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 3px solid var(--horwood-green);
+}
+
+a:hover {
+  border-bottom-color: var(--horwood-yellow);
+}

@@ -8,6 +8,7 @@ on:
   push:
     paths:
       - issue-status.config.ts
+      - horwood.css
       - index.html
       - package.json
       - .github/workflows/node.js.yml
