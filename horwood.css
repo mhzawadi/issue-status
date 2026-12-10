@@ -103,25 +103,6 @@ h1 {
   border-left: 3px solid #000;
 }
 
-/* Active incidents get a solid strip in their colour along the left */
-.bg-card:has(> div > .text-major-outage) {
-  background-image: linear-gradient(
-    to right,
-    var(--major-outage) 6px,
-    transparent 6px
-  );
-  padding-left: calc(1rem + 6px);
-}
-
-.bg-card:has(> div > .text-maintenance) {
-  background-image: linear-gradient(
-    to right,
-    var(--maintenance) 6px,
-    transparent 6px
-  );
-  padding-left: calc(1rem + 6px);
-}
-
 /* The overall status banner */
 div:has(> h2) {
   border: 3px solid #000;
@@ -135,23 +116,11 @@ h2 {
   letter-spacing: 0.02em;
 }
 
-/* Component rows: square, with a strip in the status colour */
+/* Component rows: small bricks, like the menu on horwood.biz */
 .bg-background.rounded-xs {
+  border: 2px solid #000;
   border-radius: 0;
-  border-left: 4px solid var(--unknown);
-}
-
-.bg-background:has(.text-operational) {
-  border-left-color: var(--operational);
-}
-.bg-background:has(.text-degraded) {
-  border-left-color: var(--degraded);
-}
-.bg-background:has(.text-partial-outage) {
-  border-left-color: var(--partial-outage);
-}
-.bg-background:has(.text-major-outage) {
-  border-left-color: var(--major-outage);
+  box-shadow: 3px 3px 0 #000;
 }
 
 /* Status badges: small solid bricks in the status colour */
