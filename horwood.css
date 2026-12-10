@@ -119,11 +119,39 @@ h2 {
   border-left-color: var(--major-outage);
 }
 
-/* Status pills */
+/* Status badges: small solid bricks in the status colour */
 .rounded-full {
+  border: 2px solid #000;
   border-radius: 0;
+  box-shadow: 2px 2px 0 #000;
+  color: var(--card);
+  font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.rounded-full.text-operational {
+  background: var(--operational);
+}
+.rounded-full.text-degraded {
+  background: var(--degraded);
+}
+.rounded-full.text-partial-outage {
+  background: var(--partial-outage);
+}
+.rounded-full.text-major-outage {
+  background: var(--major-outage);
+}
+.rounded-full.text-unknown {
+  background: var(--unknown);
+}
+.rounded-full.text-maintenance {
+  background: var(--maintenance);
+}
+
+/* Incident badges like "Scheduled" and "Closed" */
+.rounded-full.bg-muted {
+  color: var(--foreground);
 }
 
 /* "Past Incidents", underlined like the links */
