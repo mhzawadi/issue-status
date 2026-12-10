@@ -210,3 +210,25 @@ button,
     url("./cursors/hand.svg") 4 4,
     pointer;
 }
+
+/* Loading placeholders: the same bricks and sizes as the loaded page, so
+   nothing jumps when the data arrives */
+.animate-pulse {
+  margin-bottom: 0;
+}
+
+.animate-pulse.bg-muted {
+  height: 48px;
+  border: 2px solid #000;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.mb-8:has(> .animate-pulse) {
+  padding: 0;
+}
+
+.mb-8 > .animate-pulse.bg-muted {
+  height: 66px;
+  border-width: 3px;
+}
