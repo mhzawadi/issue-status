@@ -161,8 +161,10 @@ a:hover {
   border-bottom-color: var(--horwood-yellow);
 }
 
-/* horwood.biz's cursors */
-body {
+/* horwood.biz's cursors. On html so it covers the whole window, and on
+   .cursor-default because the component rows set their own cursor. */
+html,
+.cursor-default {
   cursor:
     url("./cursors/arrow.svg") 4 4,
     default;
