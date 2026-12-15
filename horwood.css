@@ -1,0 +1,234 @@
+/* Styles to match horwood.biz. Colours are set by `theme` in issue-status.config.ts. */
+
+:root {
+  --horwood-green: #73bc45;
+  --horwood-yellow: #f8e146;
+  --lego-blue: #0055bf;
+  --header-start: #73bc45;
+  --header-end: #367627;
+  --brick-shadow: 5px 5px 0 #000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --header-start: #1a2228;
+    --header-end: #2c3e50;
+  }
+}
+
+body {
+  font-family: Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Studs along the top of a brick */
+.brick-studs,
+h1::before,
+.bg-card::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 8px;
+  right: 8px;
+  height: 8px;
+  background-image: radial-gradient(
+    circle,
+    var(--stud-colour, var(--foreground)) 40%,
+    transparent 50%
+  );
+  background-size: 16px 16px;
+  background-repeat: space no-repeat;
+}
+
+/* Full-width header bar with the yellow line underneath */
+div:has(> h1) {
+  margin: -2rem calc(50% - 50vw) -1rem;
+  padding: 1.75rem 1rem 1.25rem;
+  background: linear-gradient(var(--header-start), var(--header-end));
+  border-bottom: 3px solid var(--horwood-yellow);
+}
+
+/* The logo next to the title, like the header on horwood.biz. It's added here
+   rather than with the `logo` option, which would replace the title. */
+div:has(> h1)::before {
+  content: "";
+  flex: none;
+  width: 72px;
+  height: 72px;
+  background: url("./assets/logo.png") center / contain no-repeat;
+}
+
+/* The page title is a blue brick, like the menu on horwood.biz */
+h1 {
+  --stud-colour: #f0f0f0;
+  position: relative;
+  padding: 0.35em 0.9em;
+  background: var(--lego-blue);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 3px solid #000;
+  box-shadow: var(--brick-shadow);
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.1rem;
+  }
+
+  div:has(> h1)::before {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* Bricks: black outline, hard shadow and studs on top */
+.bg-card {
+  position: relative;
+  margin-top: 12px;
+  border-radius: 0;
+  border-style: solid;
+  border-top-color: #000;
+  border-right-color: #000;
+  border-bottom-color: #000;
+  border-top-width: 3px;
+  border-right-width: 3px;
+  border-bottom-width: 3px;
+  box-shadow: var(--brick-shadow);
+}
+
+.bg-card {
+  border-left: 3px solid #000;
+}
+
+/* The overall status banner */
+div:has(> h2) {
+  border: 3px solid #000;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #000;
+}
+
+h2 {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Component rows: small bricks, like the menu on horwood.biz */
+.bg-background.rounded-xs {
+  border: 2px solid #000;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #000;
+}
+
+/* Status badges: small solid bricks in the status colour */
+.rounded-full {
+  border: 2px solid #000;
+  border-radius: 0;
+  box-shadow: 2px 2px 0 #000;
+  color: var(--card);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rounded-full.text-operational {
+  background: var(--operational);
+}
+.rounded-full.text-degraded {
+  background: var(--degraded);
+}
+.rounded-full.text-partial-outage {
+  background: var(--partial-outage);
+}
+.rounded-full.text-major-outage {
+  background: var(--major-outage);
+}
+.rounded-full.text-unknown {
+  background: var(--unknown);
+}
+.rounded-full.text-maintenance {
+  background: var(--maintenance);
+}
+
+/* Incident badges like "Scheduled" and "Closed" */
+.rounded-full.bg-muted {
+  color: var(--foreground);
+}
+
+/* "Past Incidents", underlined like the links */
+.text-xl:not(h2) {
+  width: fit-content;
+  padding: 0;
+  font-size: 1.6rem;
+  border-bottom: 3px solid var(--horwood-green);
+}
+
+/* Incidents */
+.bg-card .font-bold.mr-4 {
+  font-size: 1.15rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.prose :where(p, ul, ol) {
+  margin-top: 0.4em;
+  margin-bottom: 0.4em;
+}
+
+.prose :where(li) {
+  margin-top: 0.1em;
+  margin-bottom: 0.1em;
+}
+
+/* Green underlined links that turn yellow on hover */
+a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 3px solid var(--horwood-green);
+}
+
+a:hover {
+  border-bottom-color: var(--horwood-yellow);
+}
+
+/* horwood.biz's cursors. On html so it covers the whole window, and on
+   .cursor-default because the component rows set their own cursor. */
+html,
+.cursor-default {
+  cursor:
+    url("./cursors/arrow.svg") 4 4,
+    default;
+}
+
+a,
+button,
+.cursor-pointer {
+  cursor:
+    url("./cursors/hand.svg") 4 4,
+    pointer;
+}
+
+/* Loading placeholders: the same bricks and sizes as the loaded page, so
+   nothing jumps when the data arrives */
+.animate-pulse {
+  margin-bottom: 0;
+}
+
+.animate-pulse.bg-muted {
+  height: 48px;
+  border: 2px solid #000;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.mb-8:has(> .animate-pulse) {
+  padding: 0;
+}
+
+.mb-8 > .animate-pulse.bg-muted {
+  height: 66px;
+  border-width: 3px;
+}
